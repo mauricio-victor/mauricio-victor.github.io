@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maurício Víctor — Laboratórios &amp; Diário Tech</title>
+  <meta name="description" content="Portfólio técnico, laboratórios práticos e diário de estudos em TI de Maurício Víctor, com foco em Suporte Técnico N1, Service Desk, hardware, redes TCP/IP e Home Lab." />
+
+  <!-- Open Graph para compartilhamento no LinkedIn e WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Maurício Víctor — Suporte Técnico N1 &amp; Laboratórios Práticos" />
+  <meta property="og:description" content="Portfólio técnico, laboratórios práticos de hardware, redes TCP/IP e Home Lab 24/7 com ZimaOS, além do diário de estudos em TI de Maurício Víctor." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tokens de design neutros e editoriais -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8F8F6',
+            surface: '#FFFFFF',
+            borderline: '#E4E3DE',
+            ink: '#1C1D1F',
+            secondary: '#5A5D62',
+            subtle: '#787A82',
+            slateaccent: '#2F4858',
+            slatehover: '#223542',
+            pill: '#EFECE6'
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F8F6;
+      color: #1C1D1F;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card-minimal {
+      background-color: #FFFFFF;
+      border: 1px solid #E4E3DE;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card-minimal:hover {
+      border-color: #C8C6BE;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -14px rgba(28, 29, 31, 0.14);
+    }
+
+    .modal-enter {
+      animation: modalFadeIn 0.2s ease-out forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-slateaccent selection:text-white">
+
+  <!-- Barra de navegação superior fixa e minimalista -->
+  <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-[920px] mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-ink text-paper font-mono text-xs font-medium flex items-center justify-center tracking-tighter group-hover:bg-slateaccent transition-colors">
+          mv
+        </span>
+        <div class="flex flex-col leading-tight">
+          <span class="font-semibold text-sm sm:text-[15px] tracking-tight text-ink">
+            Maurício Víctor
+          </span>
+          <span class="font-mono text-[11px] text-subtle">
+            Laboratórios &amp; Diário Tech
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6 text-sm text-secondary">
+        <a href="#laboratorios" class="hover:text-ink transition-colors">Laboratórios</a>
+        <a href="#diario" class="hover:text-ink transition-colors">Diário Tech</a>
+        <a href="#transparencia" class="hover:text-ink transition-colors">Método &amp; IA</a>
+        <a href="#bancada" class="hover:text-ink transition-colors">Bancada</a>
+        <a href="#contato" class="hover:text-ink transition-colors">Contato</a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-borderline bg-surface text-ink hover:bg-pill transition-colors" aria-label="Abrir menu de navegação">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Limpo -->
+    <nav id="mobile-menu" aria-label="Navegação mobile" class="hidden md:hidden border-t border-borderline bg-paper px-5 py-3">
+      <div class="flex flex-col gap-2.5 text-sm text-secondary">
+        <a href="#laboratorios" class="mobile-nav-link py-1 hover:text-ink transition-colors">Laboratórios</a>
+        <a href="#diario" class="mobile-nav-link py-1 hover:text-ink transition-colors">Diário Tech</a>
+        <a href="#transparencia" class="mobile-nav-link py-1 hover:text-ink transition-colors">Método &amp; IA</a>
+        <a href="#bancada" class="mobile-nav-link py-1 hover:text-ink transition-colors">Bancada</a>
+        <a href="#contato" class="mobile-nav-link py-1 hover:text-ink transition-colors">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Container Principal (max-width 920px) -->
+  <main class="max-w-[920px] mx-auto px-5 sm:px-8 pb-24">
+
+    <!-- 1. INÍCIO -->
+    <section id="inicio" class="pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-borderline">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pill border border-borderline text-xs font-mono text-secondary mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-slateaccent"></span>
+        <span>Transição para Suporte Técnico &amp; Service Desk</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-ink leading-[1.2] max-w-[26ch] mb-5">
+        Documentando a transição para Suporte Técnico na prática.
+      </h1>
+
+      <div class="space-y-4 text-base sm:text-[17px] text-secondary leading-relaxed max-w-[68ch] mb-8">
+        <p>
+          Profissional em transição para <strong class="font-semibold text-ink">Suporte Técnico N1 e Service Desk</strong>, unindo experiência sólida em atendimento ao público e organização de demandas à formação prática pelo Certificado Profissional de Suporte em TI do Google.
+        </p>
+        <p>
+          Neste caderno público, documento meus laboratórios reais de diagnóstico e manutenção preventiva de hardware, redes TCP/IP, sistemas Windows/Linux e servidor local. Como parte do meu aprendizado contínuo, utilizo <strong class="font-semibold text-ink">Inteligência Artificial de forma transparente como tutora diária de estudos</strong> e apoio técnico — inclusive na estruturação deste site — mantendo sob minha condução a bancada física, os testes e a documentação de cada registro.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#laboratorios" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-slateaccent hover:bg-slatehover text-white text-sm font-medium transition-colors">
+          Explorar laboratórios
+        </a>
+        <a href="#diario" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-surface hover:bg-pill border border-borderline text-ink text-sm font-medium transition-colors">
+          Ler Diário Tech
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. PROJETOS & LABORATÓRIOS -->
+    <section id="laboratorios" class="py-16 border-b border-borderline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-subtle mb-1.5">Prática &amp; Documentação</p>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">Laboratórios Práticos</h2>
+        </div>
+
+        <!-- Filtros por categoria -->
+        <div role="tablist" aria-label="Filtrar laboratórios por categoria" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" role="tab" aria-selected="true" data-filter="Todos" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-ink text-paper transition-colors">
+            Todos
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Hardware" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-surface text-secondary border border-borderline hover:text-ink transition-colors">
+            Hardware
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Servidor Local" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-surface text-secondary border border-borderline hover:text-ink transition-colors">
+            Servidor Local
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Redes & VMs" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-surface text-secondary border border-borderline hover:text-ink transition-colors">
+            Redes &amp; VMs
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Web" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-surface text-secondary border border-borderline hover:text-ink transition-colors">
+            Web
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade de Cards -->
+      <div id="labs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Controle de exibição progressiva (Laboratórios) -->
+      <div id="labs-more-container" class="mt-7 flex justify-center hidden">
+        <button type="button" id="labs-more-btn" onclick="toggleLabsExpanded()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface hover:bg-pill border border-borderline text-xs font-mono text-ink transition-colors"></button>
+      </div>
+    </section>
+
+    <!-- 3. DIÁRIO TECH -->
+    <section id="diario" class="py-16 border-b border-borderline">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-subtle mb-1.5">Anotações Cronológicas</p>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">Diário Tech</h2>
+        <p class="text-sm text-secondary mt-1">
+          Anotações, reflexões e aprendizados diversos sobre tecnologia, estudos, ferramentas e experiências na área.
+        </p>
+      </div>
+
+      <div id="diary-list" class="divide-y divide-borderline border-t border-b border-borderline"></div>
+
+      <!-- Controle de exibição progressiva (Diário Tech) -->
+      <div id="diary-more-container" class="mt-7 flex justify-center hidden">
+        <button type="button" id="diary-more-btn" onclick="toggleDiaryExpanded()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface hover:bg-pill border border-borderline text-xs font-mono text-ink transition-colors"></button>
+      </div>
+    </section>
+
+    <!-- 4. TRANSPARÊNCIA & MÉTODO DE ESTUDO -->
+    <section id="transparencia" class="py-16 border-b border-borderline">
+      <div class="mb-7">
+        <p class="font-mono text-xs uppercase tracking-wider text-subtle mb-1.5">Postura &amp; Aprendizado</p>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">Transparência &amp; Método de Estudo</h2>
+      </div>
+
+      <div class="card-minimal rounded-2xl p-6 sm:p-7 space-y-4 text-sm sm:text-[15px] text-secondary leading-relaxed">
+        <p>
+          Este portfólio acompanha meu processo real de formação para ingressar na área de <strong class="font-semibold text-ink">Suporte Técnico / Service Desk</strong>. Não tenho como objetivo projetar domínio avançado nem fingir ser autodidata sem apoio: utilizo ferramentas de <strong class="font-semibold text-ink">Inteligência Artificial</strong> diariamente para tirar dúvidas conceituais, revisar diagnósticos, configurar serviços locais e estruturar o código deste próprio site.
+        </p>
+        <p>
+          Ao mesmo tempo, toda a prática física — abrir equipamentos na bancada, limpar roletes, recuperar cabeçotes de impressão, instalar sistemas operacionais, simular falhas de rede em bancada isolada, administrar serviços no servidor local e testar cada etapa — é conduzida diretamente por mim, servindo como base concreta para o atendimento técnico no dia a dia.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. BANCADA & RECOMENDAÇÕES -->
+    <section id="bancada" class="py-16 border-b border-borderline">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-subtle mb-1.5">Ferramentas &amp; Referências</p>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">Bancada &amp; Recomendações</h2>
+        <p class="text-sm text-secondary mt-1">
+          Ferramentas básicas de manutenção preventiva, ambiente de laboratório e materiais de estudo utilizados na rotina.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="card-minimal rounded-xl p-5">
+          <span class="font-mono text-[11px] text-subtle block mb-1.5">HARDWARE</span>
+          <h3 class="text-sm font-semibold text-ink mb-2">Kit de Precisão &amp; Manutenção</h3>
+          <p class="text-xs text-secondary leading-relaxed">
+            Chaves de precisão (Torx/Phillips), espátulas plásticas, pincéis antiestáticos, limpa-contato e álcool isopropílico usados na bancada preventiva de notebook e impressora.
+          </p>
+        </div>
+
+        <div class="card-minimal rounded-xl p-5">
+          <span class="font-mono text-[11px] text-subtle block mb-1.5">AMBIENTE LOCAL</span>
+          <h3 class="text-sm font-semibold text-ink mb-2">Home Lab ZimaOS &amp; Redes</h3>
+          <p class="text-xs text-secondary leading-relaxed">
+            Servidor doméstico 24/7 com ZimaOS e Docker (AdGuard Home, Tailscale, Nginx Proxy Manager, Vaultwarden, Uptime Kuma e Kavita) e roteador Dual-Band EX141 para testes isolados de redes TCP/IP.
+          </p>
+        </div>
+
+        <div class="card-minimal rounded-xl p-5">
+          <span class="font-mono text-[11px] text-subtle block mb-1.5">ESTUDOS</span>
+          <h3 class="text-sm font-semibold text-ink mb-2">Certificado de Suporte em TI (Google)</h3>
+          <p class="text-xs text-secondary leading-relaxed">
+            Trilha base para consolidar fundamentos de atendimento técnico, redes TCP/IP, sistemas operacionais e diagnóstico estruturado de incidentes.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-xs text-subtle mt-4">
+        Transparência: esta página não exibe anúncios. Links opcionais de recomendação são incluídos apenas para ferramentas que eu realmente utilizei nos laboratórios.
+      </p>
+    </section>
+
+    <!-- 6. CONTATO -->
+    <section id="contato" class="pt-16">
+      <div class="card-minimal rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="max-w-[54ch]">
+          <p class="font-mono text-xs uppercase tracking-wider text-subtle mb-1.5">Contato &amp; Oportunidades</p>
+          <h2 class="text-xl font-semibold tracking-tight text-ink mb-2">Aberto a oportunidades em Suporte Técnico N1 / Service Desk</h2>
+          <p class="text-sm text-secondary leading-relaxed">
+            Disponível para atuação presencial, híbrida ou remota. Caso queira conversar sobre vagas de entrada em suporte, troca de experiências sobre bancada ou algum dos registros publicados aqui, fique à vontade para entrar em contato.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-stretch sm:items-end gap-2.5 shrink-0">
+          <button type="button" onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slateaccent hover:bg-slatehover text-white text-sm font-medium transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-email-label">Copiar e-mail</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <a href="https://www.linkedin.com/in/mauricio-victor-pinheiro/" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-surface hover:bg-pill border border-borderline text-xs font-mono text-ink transition-colors">
+              LinkedIn &nearr;
+            </a>
+            <a href="https://github.com/mauricio-victor" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-surface hover:bg-pill border border-borderline text-xs font-mono text-ink transition-colors">
+              GitHub &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé minimalista -->
+  <footer class="border-t border-borderline py-8 px-5 sm:px-8">
+    <div class="max-w-[920px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle font-mono">
+      <span>Maurício Víctor &middot; Laboratórios &amp; Diário Tech</span>
+      <span>Construído com apoio de IA &middot; GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Aviso discreto de cópia -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-ink text-paper text-xs font-mono shadow-lg">
+    Endereço de e-mail copiado para a área de transferência.
+  </div>
+
+  <!-- Modal de leitura detalhada -->
+  <div id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
+    <div class="modal-enter bg-surface border border-borderline rounded-2xl w-full max-w-[740px] max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Topo fixo do modal -->
+      <div class="px-6 py-4 border-b border-borderline bg-paper/70 flex items-center justify-between gap-4 shrink-0">
+        <span id="reader-meta" class="font-mono text-xs text-subtle truncate"></span>
+        <button type="button" onclick="closeModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-pill border border-borderline text-xs font-mono text-ink transition-colors shrink-0">
+          <span>Fechar</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <!-- Conteúdo rolável do registro -->
+      <div id="reader-body" class="p-6 sm:p-8 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    // E-mail copiado pelo botão de contato rápido
+    const CONTACT_EMAIL = 'mauriciovictors.pinheiro@gmail.com';
+
+    // Controle de exibição progressiva na página inicial
+    const INITIAL_LABS_LIMIT = 4;
+    const INITIAL_DIARY_LIMIT = 3;
+    let currentLabFilter = 'Todos';
+    let labsExpanded = false;
+    let diaryExpanded = false;
+
+    // Banco de dados dos Laboratórios Práticos (organizados entre Nov e Dez de 2026)
+    const laboratories = [
+      {
+        id: 'lab-impressora',
+        category: 'Hardware',
+        badge: 'Execução física presencial',
+        date: 'Nov 2026',
+        title: 'Diagnóstico e Recuperação da Multifuncional HP Smart Tank 517',
+        summary: 'Desmontagem parcial, limpeza mecânica do sistema de tração de papel e recuperação manual dos cabeçotes de impressão em uma multifuncional parada há meses, evitando descarte ou orçamento externo.',
+        tags: ['Manutenção de Impressora', 'HP Smart Tank 517', 'Cabeçote de Impressão', 'Diagnóstico Físico'],
+        sections: [
+          {
+            heading: 'Contexto e Motivação na Bancada',
+            paragraphs: [
+              'Esta impressora ficou parada por um longo período e acabou apresentando dois problemas ao mesmo tempo: falhas severas de impressão por ressecamento dos cabeçotes e dificuldade para puxar o papel na bandeja.',
+              'Quando pesquisei quanto custaria levar o equipamento para uma assistência técnica externa, percebi que o valor cobrado pelo diagnóstico e mão de obra chegaria perto de comprar um aparelho novo. Em vez de encostar a máquina ou pagar pelo serviço, decidi adquirir um kit básico de chaves de precisão e pincéis antiestáticos para abrir o equipamento por conta própria e transformar o reparo em um laboratório real de bancada.'
+            ]
+          },
+          {
+            heading: 'Diagnóstico em Duas Frentes',
+            bullets: [
+              'Falha mecânica de alimentação (tração de papel): Acúmulo de poeira e perda de aderência nos roletes de borracha responsáveis por tracionar as folhas da bandeja traseira.',
+              'Falha hidráulica / térmica de impressão: Obstrução parcial dos injetores causada pelo longo tempo de inatividade da tinta nos cabeçotes colorido e preto.'
+            ]
+          },
+          {
+            heading: 'Procedimentos Executados na Bancada',
+            bullets: [
+              'Abertura segura e acesso interno: Remoção controlada das tampas superiores com chaves de precisão para expor o carro de impressão e o eixo dos roletes.',
+              'Higienização dos roletes de tração: Limpeza manual dos roletes com pano sem fiapos umedecido com álcool isopropílico para remover resíduos de celulose e devolver o atrito necessário.',
+              'Recuperação dos cabeçotes de impressão: Retirada cuidadosa dos cabeçotes, limpeza delicada dos contatos elétricos e desobstrução controlada dos bicos injetores antes da recolocação no carro.',
+              'Calibração e ciclos de verificação: Execução da página de diagnóstico de qualidade de impressão diretamente pelo painel do equipamento para validar o alinhamento e o preenchimento das cores.'
+            ]
+          },
+          {
+            heading: 'Resultados Validados e Plano Preventivo',
+            paragraphs: [
+              'Após a remontagem e os testes de impressão, a HP Smart Tank 517 voltou a tracionar folhas sem atolamento e recuperou a nitidez tanto no texto preto quanto nos blocos coloridos. Para evitar novo ressecamento, estabeleci uma rotina preventiva de imprimir uma página de teste semanalmente.'
+            ]
+          },
+          {
+            heading: 'Competências Desenvolvidas no Laboratório',
+            bullets: [
+              'Isolamento de falhas distintas (mecânica de tração vs. obstrução de cabeçotes) em periféricos de impressão.',
+              'Manuseio cuidadoso de travas plásticas, contatos eletrônicos e componentes internos com ferramental de precisão.',
+              'Execução de rotina preventiva e validação técnica por meio de relatórios internos de diagnóstico.'
+            ]
+          }
+        ],
+        toolLink: {
+          title: 'Kit de Chaves de Precisão e Manutenção',
+          store: 'Mercado Livre',
+          url: 'https://meli.la/31JEKmr'
+        }
+      },
+      {
+        id: 'lab-notebook',
+        category: 'Hardware',
+        badge: 'Execução física presencial',
+        date: 'Nov 2026',
+        title: 'Desmontagem de Notebook e Diagnóstico de Gargalo em Hardware Mobile',
+        summary: 'Inspeção interna completa de um notebook com arquitetura mobile (Celeron N3350, RAM soldada e dissipação 100% passiva), seguida de instalação limpa do Linux Mint 22.3 Xfce e análise técnica dos gargalos reais de CPU e vídeo.',
+        tags: ['Arquitetura Mobile', 'Desmontagem de Notebook', 'Linux Mint Xfce', 'Diagnóstico de CPU'],
+        image: {
+          src: 'img/notebook-bancada.jpg',
+          alt: 'Inspeção interna da placa-mãe compacta do notebook com dissipação passiva e SSD SATA 2.5 polegadas',
+          caption: 'Arquitetura interna inspecionada na bancada: placa-mãe compacta com dissipação passiva, 4 GB de RAM soldada e SSD SATA 2.5" XrayDisk.'
+        },
+        sections: [
+          {
+            heading: 'O Equipamento Parado que Virou Bancada de Testes',
+            paragraphs: [
+              'Por muito tempo fiquei com um notebook parado devido às suas limitações técnicas. Por ter arquitetura mobile, praticamente tudo é soldado diretamente na placa — ele é literalmente um tablet dentro de uma carcaça de notebook, algo surreal de ver comercializado para uso cotidiano. Tenho esse equipamento há anos e, recentemente, decidi tentar ressuscitá-lo instalando o Linux Mint Xfce. Não para minha surpresa, nem uma distribuição leve foi capaz de torná-lo fluido ou minimamente utilizável no dia a dia.',
+              'Foi aí que surgiu a ideia deste laboratório: em vez de deixá-lo encostado, decidi usá-lo para praticar na bancada a desmontagem e remontagem de notebooks. Sei que existe uma infinidade de modelos com construções internas diferentes, mas como estou construindo minha base prática passo a passo, aproveitei o equipamento que eu tinha em mãos para estudar sua arquitetura real por dentro.'
+            ]
+          },
+          {
+            heading: 'Ficha Técnica e Ferramental Utilizado',
+            bullets: [
+              'Arquitetura e Hardware: Placa-mãe compacta de arquitetura mobile com processador Intel Celeron N3350 (Dual-Core 1.10 GHz), 4 GB de memória RAM DDR3L/LPDDR3 soldada na placa, GPU integrada Intel HD Graphics 500 e armazenamento total de 174,7 GB combinado entre eMMC interno e SSD SATA 2.5" XrayDisk de 128 GB.',
+              'Ferramental na bancada: Kit de chaves de precisão Exbom, espátulas plásticas de abertura, pincel antiestático e spray limpa-contato.'
+            ]
+          },
+          {
+            heading: 'Desmontagem e Inspeção Interna',
+            paragraphs: [
+              'Com o kit de precisão e as espátulas plásticas, realizei a abertura cuidadosa da carcaça inferior para preservar as travas plásticas e os conectores internos. Ao inspecionar o interior, constatei que o equipamento estava praticamente intacto e sem acúmulo de sujeira.',
+              'Isso acontece porque o projeto utiliza dissipação 100% passiva — sem ventoinha (cooler) e sem aberturas de exaustão ativa — o que evita a entrada e o acúmulo de poeira comuns em notebooks com resfriamento ativo. Aproveitei a bancada aberta para verificar o encaixe do SSD SATA 2.5", aplicar spray limpa-contato nos pontos de conexão, fazer uma higienização leve com pincel antiestático e remontar o chassi.'
+            ]
+          },
+          {
+            heading: 'Provisionamento do Linux Mint Xfce e Diagnóstico de Gargalo',
+            paragraphs: [
+              'Após fechar o equipamento, executei uma instalação limpa (sem backup ou migração de dados antigos) do Linux Mint 22.3 Xfce 64-bit (Kernel 7.0.0-44-generic), escolhido pelo baixo consumo de memória RAM. Os testes no monitor de recursos permitiram isolar exatamente onde estava o limite técnico da máquina:'
+            ],
+            bullets: [
+              'Consumo de memória RAM estável: O sistema inicializou normalmente e operou com uso de RAM em torno de 53% (dos 3,8 GiB úteis) e 229 processos ativos.',
+              'Gargalo de CPU (picos de 100%): Mesmo com poucos aplicativos abertos (Informações do Sistema, Gerenciador de Tarefas e LocalSend), o monitor de recursos registrou picos recorrentes de 100% de uso de processamento.',
+              'Fator 1 — Limitação física do processador: O Intel Celeron N3350 possui apenas 2 núcleos físicos e 2 threads operando a 1,10 GHz base, sem suporte a Hyper-Threading.',
+              'Fator 2 — Comportamento térmico (thermal throttling): Por utilizar dissipação 100% passiva sem ventoinha, o sistema reduz o clock de forma conservadora sob carga contínua.',
+              'Fator 3 — Sobrecarga gráfica da tela Full HD: O painel substituído em resolução Full HD (1920x1080) exige da GPU integrada processar mais que o dobro de pixels do padrão HD (1366x768) nativo.'
+            ],
+            note: 'Desfecho prático: Com o diagnóstico físico concluído e as limitações de interface gráfica comprovadas, direcionei o foco para reaproveitar esse mesmo hardware na montagem do meu servidor doméstico sem interface gráfica (Home Lab), documentado no registro dedicado ao ambiente 24/7 com ZimaOS.'
+          },
+          {
+            heading: 'Competências Desenvolvidas no Laboratório',
+            bullets: [
+              'Abertura segura de carcaça de notebook com espátulas plásticas e chaves de precisão, preservando travas e conectores.',
+              'Reconhecimento visual de componentes de arquitetura mobile (SoC, memória RAM soldada, eMMC interno, SSD SATA 2.5" e dissipação passiva).',
+              'Instalação limpa de sistema operacional Linux (Linux Mint Xfce) e análise crítica de métricas de consumo de RAM, processos e carga de CPU.',
+              'Diagnóstico estruturado de causa raiz relacionando limitações de hardware, comportamento térmico (throttling) e impacto da resolução de tela no desempenho.'
+            ]
+          }
+        ],
+        toolLink: {
+          title: 'Kit de Chaves de Precisão e Manutenção',
+          store: 'Mercado Livre',
+          url: 'https://meli.la/31JEKmr'
+        }
+      },
+      {
+        id: 'lab-redes',
+        category: 'Redes & VMs',
+        badge: 'Bancada prática · Apoio de IA',
+        date: 'Dez 2026',
+        title: 'Redes Locais, DHCP, Troubleshooting CLI e Modo Access Point',
+        summary: 'Simulação prática de quatro chamados N1 em bancada isolada com roteador Dual-Band TP-Link EX141: provisionamento limpo, reservas DHCP por MAC, diagnóstico em camadas via CLI e configuração sem conflito em modo Access Point (LAN-to-LAN).',
+        tags: ['TCP/IP & Sub-redes', 'DHCP & ARP', 'Troubleshooting CLI', 'Modo Access Point'],
+        sections: [
+          {
+            heading: 'De Simulações de Bancada ao Diagnóstico Real na Rede Residencial',
+            paragraphs: [
+              'Nos meus estudos, gosto muito de simular situações reais para desenvolver o conhecimento na prática, e o uso da Inteligência Artificial tem estado bem presente nesse processo. Como estou estudando por conta própria e não tenho alguém ao lado para mostrar o caminho das pedras, pedir para a IA estruturar cenários e chamados simulados tem sido a maneira mais prática e acessível de compreender e fixar o que venho estudando nos últimos meses.',
+              'O mais interessante é que essa prática me ajudou a entender um problema real na minha própria rede residencial: lentidão no carregamento de páginas e falhas intermitentes de tempo limite (timeout). Usando comandos de diagnóstico no terminal, identifiquei que a origem estava no servidor DNS do provedor (ISP). Como os modens fornecidos pelas operadoras costumam vir com configurações restritas para alteração manual, consegui ligar para o suporte e descrever o sintoma técnico com precisão para que fosse resolvido.'
+            ]
+          },
+          {
+            heading: 'Objetivo e Escopo do Laboratório',
+            paragraphs: [
+              'O objetivo desta prática foi simular rotinas reais de suporte técnico N1 em redes locais domésticas e de pequenos escritórios — desde o provisionamento limpo de um roteador Wi-Fi Dual-Band (TP-Link EX141) até o diagnóstico estruturado de falhas por linha de comando (CLI) e a expansão de cobertura sem conflito de endereçamento.',
+              'A execução foi organizada em quatro chamados simulados (Tickets 01 a 04), operando inicialmente em bancada isolada (sandbox sem conexão WAN) para evitar qualquer interferência na rede doméstica durante os testes de servidor DHCP e a injeção controlada de falhas.'
+            ]
+          },
+          {
+            heading: 'Ticket 01 — Reset de Fábrica e Provisionamento Limpo',
+            bullets: [
+              'Execução: Restauração física do roteador TP-Link EX141 às configurações de fábrica, identificação do Gateway padrão inicial (192.168.0.1 e máscara 255.255.255.0) via ipconfig, definição de credencial administrativa e configuração independente das redes Wi-Fi 2.4 GHz (LAB03_2G) e 5 GHz (LAB03_5G) com criptografia WPA2-PSK (AES).',
+              'Validação CLI: Teste de conectividade com ping 192.168.0.1 concluído com 4 pacotes enviados, 4 recebidos, 0% de perda e latência inferior a 1 ms (TTL=64).'
+            ]
+          },
+          {
+            heading: 'Ticket 02 — Controle de Pool DHCP e Reserva de IP por Endereço MAC',
+            bullets: [
+              'Execução: Delimitação do intervalo dinâmico do servidor DHCP no roteador (192.168.0.100 a 192.168.0.150) e cadastro de reservas estáticas (Address Reservation) fora da faixa dinâmica: IP 192.168.0.10 vinculado ao MAC ilustrativo do Desktop (02-1A-2B-3C-4D-10) e IP 192.168.0.20 vinculado ao MAC ilustrativo do Smartphone (02-1A-2B-3C-4D-20).',
+              'Validação CLI: Execução de ipconfig /release seguida de ipconfig /renew, confirmando a atribuição imediata do IP 192.168.0.10 ao adaptador Ethernet e o mapeamento ativo na tabela ARP (arp -a) exibindo tanto o Gateway (192.168.0.1) quanto o Smartphone (192.168.0.20).'
+            ]
+          },
+          {
+            heading: 'Ticket 03 — Diagnóstico em Camadas com Injeção Controlada de Falhas',
+            bullets: [
+              'Falha A — Conflito de Sub-rede (Camada 3 / Rede): Configuração manual proposital de IP estático fora da faixa do roteador (192.168.50.25, máscara 255.255.255.0 e Gateway 192.168.50.1). O comando ping 127.0.0.1 validou a pilha TCP/IP local (< 1 ms, TTL=128), enquanto ping 192.168.0.1 apresentou 100% de perda. A reversão para DHCP restabeleceu o IP 192.168.0.10 e a comunicação com o Gateway.',
+              'Falha B — Bloqueio por Firewall do SO (Camada 4 / Host): Alteração do perfil de rede do Windows para Público, bloqueando respostas ICMP (ping). A consulta arp -a comprovou que a resolução física de Camada 2 (192.168.0.20 associado ao endereço MAC do dispositivo) permanecia ativa, isolando o bloqueio ao Firewall do sistema operacional.',
+              'Falha C — Falha de Resolução DNS (Camada 7 / Aplicação): Atribuição de servidor DNS inexistente (192.168.0.254) seguida de ipconfig /flushdns. O teste ping 192.168.0.1 manteve 0% de perda, enquanto nslookup google.com retornou tempo limite esgotado (DNS request timed out), comprovando conectividade IP íntegra e falha exclusiva na resolução de nomes.'
+            ]
+          },
+          {
+            heading: 'Ticket 04 — Prevenção de Rogue DHCP e Modo Access Point (LAN-to-LAN)',
+            bullets: [
+              'Execução: Desativação do servidor DHCP IPv4 no roteador secundário EX141, atribuição de IP administrativo fixo dentro da sub-rede ilustrativa do roteador principal (10.0.10.250, máscara 255.255.255.0) e interligação física via cabo Ethernet entre portas LAN e LAN, mantendo a porta WAN desconectada.',
+              'Validação CLI: Após ipconfig /release e ipconfig /renew, o Desktop recebeu o IP 10.0.10.12 diretamente do Servidor DHCP principal (10.0.10.1), alcançando saída externa via ping 8.8.8.8 com 0% de perda (média de 40 ms, TTL=116) e navegação normal em ambos os dispositivos. Observou-se ainda que o roteador secundário mantém anúncios IPv6 link-local (como fe80::21a:2bff:fe3c:4d01) ativos caso o DHCPv6/RA não seja desativado separadamente.'
+            ]
+          },
+          {
+            heading: 'Competências Desenvolvidas no Laboratório',
+            bullets: [
+              'Isolamento metódico de falhas de rede por camadas com ipconfig (/all, /release, /renew, /flushdns), testes de ping em escada (loopback, Gateway e DNS externo), inspeção de tabela ARP (arp -a) e consultas nslookup.',
+              'Prevenção de conflitos de endereçamento (Rogue DHCP) na configuração de roteadores secundários em modo Access Point via interligação LAN-to-LAN e reserva estática de IPs.',
+              'Identificação de comportamento em pilha dupla (IPv4/IPv6), observando respostas Query refused via endereço link-local IPv6 em consultas DNS e aplicando a desativação do DHCPv6/RA em pontos de acesso.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lab-servidor',
+        category: 'Servidor Local',
+        badge: 'Operação 24/7 · Apoio de IA',
+        date: 'Dez 2026',
+        title: 'Home Lab 24/7 com ZimaOS: DNS Local, Proxy Reverso, VPN e Serviços Self-Hosted',
+        summary: 'Reaproveitamento de um notebook legado como servidor doméstico contínuo (24/7) com ZimaOS e Docker, hospedando AdGuard Home, Tailscale, Nginx Proxy Manager, Vaultwarden, Uptime Kuma, Kavita e compartilhamento SMB sem exposição de portas públicas.',
+        tags: ['ZimaOS & Docker', 'AdGuard Home (DNS)', 'Tailscale VPN', 'Nginx Proxy Manager'],
+        sections: [
+          {
+            heading: 'De um Notebook Parado ao Meu Próprio Home Lab',
+            paragraphs: [
+              'Eu estava cansado de usar alguns aplicativos no meu celular e me deparar com aqueles anúncios invasivos e absurdos — além de perceber que minha navegação estava ficando lenta. Pensei: por que não instalar o AdGuard Home para filtrar toda a minha rede? Como eu não estava disposto a pagar uma assinatura, foi aí que idealizei hospedar o meu próprio AdGuard, pensando também em dar uma utilidade real para aquele notebook antigo documentado no laboratório de hardware.',
+              'E foi assim que o meu projeto de Home Lab surgiu. Hoje ele opera de forma contínua (24/7) e centraliza não apenas o bloqueio de anúncios via DNS, mas vários outros serviços úteis na minha rede doméstica.'
+            ]
+          },
+          {
+            heading: 'Objetivo e Arquitetura do Ambiente',
+            paragraphs: [
+              'O objetivo foi reaproveitar um notebook fora de uso como servidor doméstico de baixo consumo energético para simular um ambiente real de serviços em rede local, praticar administração de sistemas Linux e containers Docker e centralizar ferramentas do dia a dia sem depender de abertura de portas públicas (port forwarding) no roteador.'
+            ],
+            bullets: [
+              'Hardware Base (Host): Notebook legado em operação contínua 24/7, com arquitetura de baixo consumo energético, 4 GB de RAM, SSD interno para sistema/containers e unidade externa mapeada para dados.',
+              'Camada de Sistema e Orquestração (ZimaOS): Sistema baseado em Linux instalado no SSD interno, oferecendo painel web para acompanhar CPU, memória, temperatura e gerenciar o ciclo de vida dos containers Docker.',
+              'Camada de Armazenamento e Compartilhamento (Volumes + SMB): Separação entre diretórios de configuração persistente dos containers (AppData) e o disco externo dedicado aos acervos digitais e backups, compartilhados na rede local via protocolo SMB (Samba) para acesso direto no Windows.',
+              'Camada de Rede, Proxy e Perímetro: Operação com endereço IP fixo na LAN, proxy reverso interno com terminação SSL/TLS (HTTPS) e túnel VPN ponto a ponto criptografado para administração externa.'
+            ]
+          },
+          {
+            heading: 'Catálogo de Serviços em Operação (24/7)',
+            bullets: [
+              'AdGuard Home (DNS Local): Atua como servidor DNS primário da rede local (integrado no DHCP do roteador principal TP-Link EX141), filtrando anúncios, rastreadores e domínios maliciosos para todos os dispositivos conectados na LAN/Wi-Fi.',
+              'Tailscale (VPN Mesh): Estabelece uma rede privada virtual ponto a ponto (WireGuard) entre o servidor e dispositivos autorizados (desktop e smartphone), permitindo administrar o ZimaOS e acessar serviços internos remotamente sem expor portas na internet.',
+              'Nginx Proxy Manager (Proxy Reverso): Centraliza o roteamento HTTP/HTTPS interno com certificados locais, permitindo acessar aplicações de portas distintas por endereços amigáveis e garantindo conexão criptografada.',
+              'Vaultwarden (Gestão de Credenciais): Cofre auto-hospedado leve compatível com clientes Bitwarden para armazenamento criptografado de senhas e chaves em rede privada, operando exclusivamente via HTTPS atrás do proxy reverso e acessível fora de casa apenas pela VPN Tailscale.',
+              'Uptime Kuma (Monitoramento): Executa verificações periódicas (health checks via HTTP, TCP e Ping) sobre os containers ativos e equipamentos da rede local, registrando histórico de disponibilidade, latência e alertas em caso de queda.',
+              'Kavita (Acervo Digital): Gerencia, cataloga e disponibiliza pelo navegador a biblioteca pessoal de quadrinhos, mangás e livros digitais (.cbz e .epub) armazenados no disco externo mapeado, com controle de progresso por usuário.',
+              'Servidor SMB (Arquivos na Rede): Compartilha pastas na rede local com controle de credenciais, agilizando transferências e integração nativa com o Explorador de Arquivos do Windows.'
+            ]
+          },
+          {
+            heading: 'Boas Práticas de Segurança e Manutenção Aplicadas',
+            bullets: [
+              'Zero Exposição Direta à Internet: Nenhuma porta administrativa ou serviço sensível (ZimaOS, Vaultwarden, SMB ou containers) foi aberta no roteador para a internet pública; todo acesso externo passa exclusivamente pela rede autenticada do Tailscale.',
+              'Persistência de Dados (Volumes Bind): Todos os containers utilizam volumes persistentes mapeados fora da camada volátil da imagem, garantindo que atualizações não apaguem cofres de senhas, bancos de dados, regras de DNS ou bibliotecas.',
+              'Contingência de DNS na Rede Local: Configuração de DNS secundário de contingência e documentação do fluxo de resolução para evitar perda de navegação nos dispositivos da casa durante manutenções ou reinicializações do servidor.',
+              'Política de Reinicialização Automática: Habilitação da diretiva restart: unless-stopped nos serviços essenciais (AdGuard Home, Tailscale, Vaultwarden e Uptime Kuma) para assegurar recuperação automática após quedas de energia.'
+            ]
+          },
+          {
+            heading: 'Competências Desenvolvidas no Laboratório',
+            bullets: [
+              'Reaproveitamento de hardware legado e administração de ambiente Linux voltado a serviços contínuos 24/7.',
+              'Implantação, configuração de redes/volumes persistentes e manutenção de aplicações em containers Docker via interface web (ZimaOS).',
+              'Administração prática de serviços de rede e segurança local: servidor DNS com filtragem (AdGuard Home), proxy reverso com HTTPS (Nginx Proxy Manager), cofre de senhas auto-hospedado (Vaultwarden), compartilhamento SMB e VPN Mesh (Tailscale).',
+              'Monitoramento de disponibilidade e latência de serviços (Uptime Kuma) com foco em estabilidade, contingência e documentação técnica.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lab-web',
+        category: 'Web',
+        badge: 'Desenvolvido com apoio de IA',
+        date: 'Dez 2026',
+        title: 'Construção e Publicação deste Portfólio Técnico Estático',
+        summary: 'Estruturação de um caderno público minimalista em HTML, Tailwind CSS e JavaScript puro, versionado via Git e hospedado gratuitamente no GitHub Pages.',
+        tags: ['HTML5 & CSS', 'Git & GitHub Pages', 'Documentação Técnica', 'IA como Apoio'],
+        sections: [
+          {
+            heading: 'Propósito do Projeto',
+            paragraphs: [
+              'Criar um espaço leve, sem anúncios e sem custo de servidor para reunir evidências reais de bancada, estudos em suporte técnico e reflexões sobre aprendizado em TI.'
+            ]
+          },
+          {
+            heading: 'Como Foi Construído',
+            bullets: [
+              'Arquitetura estática leve: Página única responsiva com filtros por categoria, leitura detalhada em modal e paleta neutra focada em legibilidade.',
+              'Fluxo de publicação: Versionamento dos arquivos em repositório Git e publicação automática via GitHub Pages.',
+              'Curadoria humana: Todos os relatos de bancada, diagnósticos físicos e decisões de estrutura partiram da minha experiência prática com suporte da IA na codificação.'
+            ]
+          },
+          {
+            heading: 'Competências Desenvolvidas no Laboratório',
+            bullets: [
+              'Noções práticas de estrutura web (HTML, CSS responsivo, JavaScript e hospedagem estática).',
+              'Uso básico de controle de versão com Git e publicação no GitHub.',
+              'Organização editorial e clareza na documentação técnica voltada para recrutadores e equipes de TI.'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Dados cronológicos do Diário Tech (organizados entre Nov e Dez de 2026)
+    const diaryEntries = [
+      {
+        id: 'diario-ia-estudos',
+        date: 'Nov 2026',
+        category: 'Método de Estudo',
+        readTime: '3 min de leitura',
+        title: 'Estudar por conta própria sem "caminho das pedras": como uso a IA na prática',
+        excerpt: 'Sem alguém do lado para mostrar o caminho das pedras, passei a usar a IA para simular chamados reais e tirar dúvidas do dia a dia — mas sem pular a bancada.',
+        paragraphs: [
+          'Quando decidi focar na transição para Suporte Técnico e comecei a estudar por conta própria, logo senti falta de ter alguém mais experiente do lado para mostrar o caminho das pedras. Só assistir a aulas ou ler apostilas dá uma boa base teórica, mas na hora de encarar um problema real, muita coisa ainda fica solta se você não coloca a mão na massa.',
+          'Foi aí que a Inteligência Artificial entrou na minha rotina de estudos. Em vez de usar a IA como atalho para me dar respostas prontas, passei a pedir que ela montasse cenários práticos e chamados simulados — como configurar reservas de IP no roteador, provocar falhas propositais de rede para descobrir onde estava o erro ou entender por que um notebook antigo com Celeron batia 100% de CPU mesmo rodando um Linux leve.',
+          'No fim das contas, a IA funciona para mim como uma tutora diária: ajuda a organizar meu raciocínio, revisar o que eu documento e até estruturar este próprio site. Mas quem abre o equipamento na bancada, digita os comandos no terminal e testa se a solução realmente funcionou sou eu. Deixar isso claro aqui faz parte do jeito que eu encaro meu aprendizado: sem querer parecer que sei de tudo, construindo a base passo a passo.'
+        ]
+      },
+      {
+        id: 'diario-bancada-preventiva',
+        date: 'Nov 2026',
+        category: 'Hardware & Bancada',
+        readTime: '3 min de leitura',
+        title: 'Aprendendo hardware com o que eu já tinha parado em casa',
+        excerpt: 'Uma impressora encostada há meses e um notebook antigo de arquitetura mobile viraram minhas primeiras bancadas reais de desmontagem e diagnóstico.',
+        paragraphs: [
+          'Muita gente acha que para começar a praticar manutenção de hardware precisa ter uma bancada cheia de equipamentos modernos. Na minha realidade, o começo foi bem mais simples: olhar para o que já estava parado aqui em casa e transformar esses aparelhos em laboratório.',
+          'Aconteceu primeiro com a minha HP Smart Tank 517, que ficou meses encostada até ressecar os cabeçotes e parar de puxar papel. Quando vi que o orçamento de uma assistência chegava perto do valor de uma impressora nova, comprei um kit básico de chaves de precisão e pincéis antiestáticos e decidi abrir por conta própria. Pouco tempo depois, fiz o mesmo com um notebook antigo de arquitetura mobile — literalmente um tablet dentro de uma carcaça de notebook — só para treinar a abertura com espátulas plásticas, conhecer a placa por dentro e testar os limites dele com Linux Mint Xfce.',
+          'O mais interessante dessa experiência foi perder o medo de abrir equipamentos e aprender a separar o que é defeito físico, o que é limitação de hardware e o que se resolve com limpeza ou configuração. Mesmo quando o notebook não virou uma máquina rápida para o dia a dia, o aprendizado prático ficou — e ainda me ajudou a direcionar o foco para a montagem do meu servidor doméstico (Home Lab).'
+        ]
+      },
+      {
+        id: 'diario-diagnostico-redes',
+        date: 'Dez 2026',
+        category: 'Redes & Suporte N1',
+        readTime: '3 min de leitura',
+        title: 'Quando o laboratório de redes me ajudou a resolver um problema real em casa',
+        excerpt: 'Simular falhas em bancada parecia apenas exercício de estudo, até o dia em que usei os mesmos comandos no terminal para descobrir um problema de DNS na minha própria internet.',
+        paragraphs: [
+          'Nos meus estudos de redes, eu sempre gostei de simular problemas reais em bancada isolada — como errar uma sub-rede de propósito, bloquear o ping no firewall ou apontar um DNS inválido para ver na prática o que cada comando retorna no terminal.',
+          'O que eu não esperava é que esse treino fosse servir tão rápido fora do laboratório. Minha internet aqui em casa começou a apresentar lentidão para abrir páginas e falhas intermitentes de tempo limite (timeout). Em vez de apenas reiniciar o modem sem saber o motivo, abri o terminal e fui testando passo a passo com ping e nslookup até perceber que a conexão estava ativa, mas o servidor DNS da própria operadora estava falhando.',
+          'Como os modens das operadoras costumam travar a troca manual de DNS, liguei para o suporte já sabendo explicar exatamente qual era o sintoma técnico, e o problema foi resolvido sem enrolação. Para mim, isso resumiu bem o papel do Suporte N1: investigar com calma antes de sair chutando soluções e saber traduzir o problema de forma clara.'
+        ]
+      }
+    ];
+
+    // Renderiza os cards de Laboratórios Práticos com exibição progressiva e data visível
+    function renderLabs(filter = currentLabFilter) {
+      currentLabFilter = filter;
+      const grid = document.getElementById('labs-grid');
+      const moreContainer = document.getElementById('labs-more-container');
+      const moreBtn = document.getElementById('labs-more-btn');
+
+      const filtered = filter === 'Todos'
+        ? laboratories
+        : laboratories.filter(lab => lab.category === filter);
+
+      const visibleLabs = labsExpanded ? filtered : filtered.slice(0, INITIAL_LABS_LIMIT);
+
+      grid.innerHTML = visibleLabs.map(lab => `
+        <article onclick="openLab('${lab.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLab('${lab.id}');}" class="card-minimal rounded-2xl p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-slateaccent/40">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span class="font-mono text-[11px] font-medium text-slateaccent bg-pill px-2.5 py-1 rounded-md">
+                ${lab.category}
+              </span>
+              <span class="font-mono text-[11px] text-subtle">
+                ${lab.date} &middot; ${lab.badge}
+              </span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-semibold text-ink leading-snug mb-2.5">
+              ${lab.title}
+            </h3>
+
+            <p class="text-sm text-secondary leading-relaxed mb-5">
+              ${lab.summary}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-borderline/80 flex items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${lab.tags.slice(0, 2).map(tag => `
+                <span class="font-mono text-[11px] text-subtle bg-paper px-2 py-0.5 rounded border border-borderline">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+
+            <span class="font-mono text-xs font-medium text-slateaccent shrink-0">
+              Ler registro &rarr;
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      if (filtered.length > INITIAL_LABS_LIMIT) {
+        moreContainer.classList.remove('hidden');
+        if (labsExpanded) {
+          moreBtn.innerHTML = `<span>Mostrar menos</span><span aria-hidden="true">&uarr;</span>`;
+        } else {
+          const remaining = filtered.length - INITIAL_LABS_LIMIT;
+          moreBtn.innerHTML = `<span>Ver todos os registros (${filtered.length})</span><span class="text-subtle">+${remaining}</span>`;
+        }
+      } else {
+        moreContainer.classList.add('hidden');
+      }
+    }
+
+    function toggleLabsExpanded() {
+      labsExpanded = !labsExpanded;
+      renderLabs(currentLabFilter);
+    }
+
+    // Renderiza a lista cronológica do Diário Tech com exibição progressiva
+    function renderDiary() {
+      const list = document.getElementById('diary-list');
+      const moreContainer = document.getElementById('diary-more-container');
+      const moreBtn = document.getElementById('diary-more-btn');
+
+      const visibleEntries = diaryExpanded ? diaryEntries : diaryEntries.slice(0, INITIAL_DIARY_LIMIT);
+
+      list.innerHTML = visibleEntries.map(entry => `
+        <article onclick="openDiary('${entry.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiary('${entry.id}');}" class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 cursor-pointer group focus:outline-none">
+          <div class="max-w-[64ch]">
+            <div class="flex items-center gap-2.5 font-mono text-xs text-subtle mb-1.5">
+              <span>${entry.date}</span>
+              <span>&middot;</span>
+              <span>${entry.category}</span>
+              <span>&middot;</span>
+              <span>${entry.readTime}</span>
+            </div>
+            <h3 class="text-base sm:text-[17px] font-semibold text-ink group-hover:text-slateaccent transition-colors mb-1.5">
+              ${entry.title}
+            </h3>
+            <p class="text-sm text-secondary leading-relaxed">
+              ${entry.excerpt}
+            </p>
+          </div>
+
+          <span class="font-mono text-xs text-slateaccent shrink-0 sm:ml-4">
+            Ler nota &rarr;
+          </span>
+        </article>
+      `).join('');
+
+      if (diaryEntries.length > INITIAL_DIARY_LIMIT) {
+        moreContainer.classList.remove('hidden');
+        if (diaryExpanded) {
+          moreBtn.innerHTML = `<span>Mostrar menos</span><span aria-hidden="true">&uarr;</span>`;
+        } else {
+          const remaining = diaryEntries.length - INITIAL_DIARY_LIMIT;
+          moreBtn.innerHTML = `<span>Ver todas as notas (${diaryEntries.length})</span><span class="text-subtle">+${remaining}</span>`;
+        }
+      } else {
+        moreContainer.classList.add('hidden');
+      }
+    }
+
+    function toggleDiaryExpanded() {
+      diaryExpanded = !diaryExpanded;
+      renderDiary();
+    }
+
+    // Destaca comandos CLI e diretivas técnicas em fonte monoespaçada
+    function formatInlineCode(text) {
+      const codePattern = /\b(ipconfig\s+\/(?:all|release|renew|flushdns)|ipconfig|ping\s+\d{1,3}(?:\.\d{1,3}){3}|ping|arp\s+-a|nslookup\s+google\.com|nslookup|restart:\s*unless-stopped)\b/g;
+      return text.replace(codePattern, '<code class="font-mono text-[13px] bg-pill/80 text-ink px-1.5 py-0.5 rounded border border-borderline/80">$1</code>');
+    }
+
+    // Formata itens de lista destacando o título inicial antes dos dois-pontos e comandos CLI
+    function formatBulletText(text) {
+      const colonIndex = text.indexOf(':');
+      if (colonIndex > 0 && colonIndex <= 58) {
+        const label = text.slice(0, colonIndex + 1);
+        const rest = formatInlineCode(text.slice(colonIndex + 1));
+        return `<strong class="font-semibold text-ink">${label}</strong>${rest}`;
+      }
+      return formatInlineCode(text);
+    }
+
+    // Abre o modal com o relato detalhado de um Laboratório
+    function openLab(id) {
+      const lab = laboratories.find(item => item.id === id);
+      if (!lab) return;
+
+      document.getElementById('reader-meta').textContent = `${lab.date} · ${lab.category} · ${lab.badge}`;
+      document.getElementById('reader-body').innerHTML = `
+        <h2 id="reader-title" class="text-xl sm:text-2xl font-bold tracking-tight text-ink leading-snug mb-4">
+          ${lab.title}
+        </h2>
+
+        <p class="text-sm sm:text-base text-secondary leading-relaxed mb-6 pb-6 border-b border-borderline">
+          ${lab.summary}
+        </p>
+
+        ${lab.image ? `
+          <figure class="mb-8 rounded-xl overflow-hidden border border-borderline bg-paper">
+            <img
+              src="${lab.image.src}"
+              alt="${lab.image.alt}"
+              class="w-full max-h-[380px] object-cover block"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden p-5 sm:p-6 bg-paper">
+              <svg viewBox="0 0 640 240" class="w-full h-auto rounded-lg border border-borderline bg-surface" role="img" aria-label="${lab.image.alt}">
+                <rect x="16" y="16" width="608" height="208" rx="12" fill="#F8F8F6" stroke="#D6D4CC" stroke-width="1.5"/>
+                <rect x="40" y="38" width="310" height="164" rx="8" fill="#FFFFFF" stroke="#2F4858" stroke-width="1.5"/>
+                <text x="56" y="64" font-family="JetBrains Mono, monospace" font-size="11" fill="#2F4858" font-weight="600">PLACA-MÃE ARQUITETURA MOBILE</text>
+                <rect x="64" y="82" width="124" height="72" rx="6" fill="#EFECE6" stroke="#787A82" stroke-width="1.2"/>
+                <text x="76" y="112" font-family="JetBrains Mono, monospace" font-size="10" fill="#1C1D1F" font-weight="600">Dissipador Passivo</text>
+                <text x="76" y="128" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5D62">Celeron N3350 (Sem cooler)</text>
+                <rect x="206" y="82" width="124" height="32" rx="5" fill="#F8F8F6" stroke="#C8C6BE"/>
+                <text x="216" y="102" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C1D1F">4 GB RAM Soldada</text>
+                <rect x="206" y="122" width="124" height="32" rx="5" fill="#F8F8F6" stroke="#C8C6BE"/>
+                <text x="216" y="142" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C1D1F">eMMC Interno</text>
+                <rect x="378" y="38" width="222" height="164" rx="8" fill="#FFFFFF" stroke="#C8C6BE" stroke-width="1.5"/>
+                <text x="396" y="64" font-family="JetBrains Mono, monospace" font-size="11" fill="#2F4858" font-weight="600">ARMAZENAMENTO SATA 2.5"</text>
+                <rect x="404" y="84" width="170" height="94" rx="6" fill="#EFECE6" stroke="#787A82" stroke-width="1.2"/>
+                <text x="420" y="122" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1C1D1F" font-weight="600">SSD XrayDisk 128 GB</text>
+                <text x="420" y="140" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5A5D62">Linux Mint 22.3 Xfce</text>
+              </svg>
+            </div>
+            <figcaption class="px-4 py-3 text-xs text-subtle border-t border-borderline leading-relaxed">
+              ${lab.image.caption}
+            </figcaption>
+          </figure>
+        ` : ''}
+
+        <div class="space-y-8 text-sm sm:text-base text-secondary leading-relaxed">
+          ${lab.sections.map((sec, index) => `
+            <section class="${index > 0 ? 'pt-6 border-t border-borderline/70' : ''}">
+              <h3 class="text-base sm:text-[17px] font-semibold text-ink mb-3.5">${sec.heading}</h3>
+              ${sec.text ? `<p class="leading-relaxed">${formatInlineCode(sec.text)}</p>` : ''}
+              ${sec.paragraphs ? `
+                <div class="space-y-4">
+                  ${sec.paragraphs.map(p => `<p class="leading-relaxed">${formatInlineCode(p)}</p>`).join('')}
+                </div>
+              ` : ''}
+              ${sec.bullets ? `
+                <ul class="space-y-3.5 ${sec.paragraphs ? 'mt-4' : ''}">
+                  ${sec.bullets.map(bullet => `
+                    <li class="flex items-start gap-3">
+                      <span class="w-1.5 h-1.5 rounded-full bg-slateaccent mt-2.5 shrink-0" aria-hidden="true"></span>
+                      <span class="leading-relaxed">${formatBulletText(bullet)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : ''}
+              ${sec.note ? `
+                <p class="mt-5 p-3.5 rounded-lg bg-paper border border-borderline text-xs sm:text-sm text-secondary leading-relaxed">
+                  ${formatBulletText(sec.note)}
+                </p>
+              ` : ''}
+            </section>
+          `).join('')}
+        </div>
+
+        ${lab.toolLink ? `
+          <aside class="mt-8 p-4 sm:p-5 rounded-xl bg-paper border border-borderline" aria-label="Ferramenta utilizada no laboratório">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-subtle block mb-1.5">
+              Ferramenta Utilizada na Bancada
+            </span>
+            <a href="${lab.toolLink.url}" target="_blank" rel="nofollow sponsored noopener" class="inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-slateaccent hover:text-slatehover underline underline-offset-4 transition-colors">
+              <span>${lab.toolLink.title} (${lab.toolLink.store})</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <p class="text-xs text-subtle mt-2">
+              Transparência: link de indicação da ferramenta que adquiri e utilizei neste procedimento.
+            </p>
+          </aside>
+        ` : ''}
+
+        <div class="mt-8 pt-5 border-t border-borderline">
+          <span class="font-mono text-[11px] text-subtle block mb-2.5">CONCEITOS E AMBIENTE</span>
+          <div class="flex flex-wrap gap-2">
+            ${lab.tags.map(tag => `
+              <span class="font-mono text-xs text-ink bg-paper border border-borderline px-2.5 py-1 rounded-md">
+                ${tag}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      openModal();
+    }
+
+    // Abre o modal com o artigo completo do Diário Tech
+    function openDiary(id) {
+      const entry = diaryEntries.find(item => item.id === id);
+      if (!entry) return;
+
+      document.getElementById('reader-meta').textContent = `${entry.date} · ${entry.category} · ${entry.readTime}`;
+      document.getElementById('reader-body').innerHTML = `
+        <h2 id="reader-title" class="text-xl sm:text-2xl font-bold tracking-tight text-ink leading-snug mb-5 pb-5 border-b border-borderline">
+          ${entry.title}
+        </h2>
+
+        <div class="space-y-4 text-sm sm:text-base text-secondary leading-relaxed">
+          ${entry.paragraphs.map(p => `<p>${formatInlineCode(p)}</p>`).join('')}
+        </div>
+      `;
+
+      openModal();
+    }
+
+    function openModal() {
+      const modal = document.getElementById('reader-modal');
+      const readerBody = document.getElementById('reader-body');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (readerBody) {
+        readerBody.scrollTop = 0;
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('reader-modal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Fechamento ao clicar fora do diálogo
+    document.getElementById('reader-modal').addEventListener('click', (event) => {
+      if (event.target.id === 'reader-modal') {
+        closeModal();
+      }
+    });
+
+    // Fechamento com tecla ESC
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Cópia de e-mail com suporte moderno e fallback seguro para mobile/iframe
+    function copyEmail() {
+      const label = document.getElementById('copy-email-label');
+      const toast = document.getElementById('toast-banner');
+
+      const showCopiedFeedback = () => {
+        label.textContent = 'E-mail copiado!';
+        toast.classList.remove('hidden');
+
+        setTimeout(() => {
+          label.textContent = 'Copiar e-mail';
+          toast.classList.add('hidden');
+        }, 2500);
+      };
+
+      const fallbackCopy = () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = CONTACT_EMAIL;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showCopiedFeedback();
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(CONTACT_EMAIL).then(showCopiedFeedback).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // Controle dos botões de filtro com atualização de acessibilidade
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-ink', 'text-paper');
+          b.classList.add('bg-surface', 'text-secondary', 'border', 'border-borderline');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.remove('bg-surface', 'text-secondary', 'border', 'border-borderline');
+        btn.classList.add('bg-ink', 'text-paper');
+        btn.setAttribute('aria-selected', 'true');
+
+        labsExpanded = false;
+        renderLabs(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // Controle do menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Inicialização da página
+    renderLabs('Todos');
+    renderDiary();
+  </script>
+</body>
+</html>
