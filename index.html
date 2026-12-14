@@ -604,32 +604,42 @@
       {
         id: 'lab-web',
         category: 'Web',
-        badge: 'Desenvolvido com apoio de IA',
+        badge: 'Curadoria humana · Apoio de IA',
         date: 'Dez 2026',
-        title: 'Construção e Publicação deste Portfólio Técnico Estático',
-        summary: 'Estruturação de um caderno público minimalista em HTML, Tailwind CSS e JavaScript puro, versionado via Git e hospedado gratuitamente no GitHub Pages.',
-        tags: ['HTML5 & CSS', 'Git & GitHub Pages', 'Documentação Técnica', 'IA como Apoio'],
+        title: 'Construção, Versionamento e Publicação deste Portfólio Técnico',
+        summary: 'Desenvolvimento e publicação de um caderno técnico estático em HTML5, Tailwind CSS e JavaScript puro para documentar laboratórios práticos de TI, com foco em legibilidade, privacidade de dados e hospedagem gratuita via GitHub Pages.',
+        tags: ['HTML5 & Tailwind CSS', 'JavaScript Puro', 'Git & GitHub Pages', 'Documentação Técnica'],
         sections: [
           {
-            heading: 'Propósito do Projeto',
+            heading: 'Propósito e Motivação do Projeto',
             paragraphs: [
-              'Criar um espaço leve, sem anúncios e sem custo de servidor para reunir evidências reais de bancada, estudos em suporte técnico e reflexões sobre aprendizado em TI.'
+              'Quando comecei a estruturar minha transição para Suporte Técnico N1 e Service Desk, percebi que apenas listar cursos ou ferramentas no currículo não mostrava como eu realmente raciocino diante de um problema na bancada. Eu queria um espaço próprio, leve, sem anúncios e sem custo de manutenção para registrar evidências reais do meu aprendizado passo a passo.',
+              'Como estou estudando por conta própria e não tenho formação prévia em desenvolvimento web, utilizei ferramentas de Inteligência Artificial de forma transparente como apoio técnico para gerar e refinar o código da interface. Ao mesmo tempo, toda a arquitetura editorial, a organização dos relatos físicos, a revisão de privacidade e o gerenciamento do repositório no GitHub foram conduzidos diretamente por mim.'
             ]
           },
           {
-            heading: 'Como Foi Construído',
+            heading: 'Arquitetura Estática, Privacidade e Experiência de Leitura',
             bullets: [
-              'Arquitetura estática leve: Página única responsiva com filtros por categoria, leitura detalhada em modal e paleta neutra focada em legibilidade.',
-              'Fluxo de publicação: Versionamento dos arquivos em repositório Git e publicação automática via GitHub Pages.',
-              'Curadoria humana: Todos os relatos de bancada, diagnósticos físicos e decisões de estrutura partiram da minha experiência prática com suporte da IA na codificação.'
+              'Arquitetura em arquivo único (index.html): Estrutura baseada em HTML5 semântico, Tailwind CSS configurado com paleta editorial neutra e JavaScript puro (Vanilla JS) para renderizar dinamicamente os cards, filtros por categoria, exibição progressiva de registros e janela modal de leitura.',
+              'Legibilidade técnica e acessibilidade: Destaque automático em fonte monoespaçada para comandos de terminal e diretivas técnicas, suporte a navegação por teclado, atributos ARIA nos filtros e layout responsivo adaptado tanto para desktop quanto para smartphones.',
+              'Privacidade e proteção de dados: Revisão rigorosa de todos os relatos para omitir endereços IP públicos, endereços MAC reais ou portas internas, além de proteger o endereço de e-mail pessoal por meio de botão de cópia rápida na área de transferência.',
+              'Metadados Open Graph (og:title e og:description): Configuração das tags de pré-visualização no cabeçalho da página para exibir título e resumo profissionais ao compartilhar o link no LinkedIn e no WhatsApp.'
+            ]
+          },
+          {
+            heading: 'Versionamento Git e Publicação no GitHub Pages',
+            bullets: [
+              'Repositório dedicado (mauricio-victor.github.io): Criação do repositório público no GitHub com documentação completa no README.md para apresentar o projeto tanto a recrutadores quanto a visitantes.',
+              'Organização de ativos e caminhos (img/): Estruturação de diretório dedicado para fotografias reais da bancada e capturas de tela, respeitando a sensibilidade a maiúsculas e minúsculas (case-sensitive) de servidores Linux.',
+              'Boas práticas de commit e validação de deploy: Adoção de mensagens de commit descritivas, acompanhamento das pipelines automáticas na aba Actions e validação de cache e responsividade após cada atualização publicada.'
             ]
           },
           {
             heading: 'Competências Desenvolvidas no Laboratório',
             bullets: [
-              'Noções práticas de estrutura web (HTML, CSS responsivo, JavaScript e hospedagem estática).',
-              'Uso básico de controle de versão com Git e publicação no GitHub.',
-              'Organização editorial e clareza na documentação técnica voltada para recrutadores e equipes de TI.'
+              'Compreensão prática de estrutura web estática (HTML5, CSS responsivo, JavaScript e metadados Open Graph) e leitura de código para manutenção autônoma de conteúdo.',
+              'Controle de versão e fluxo de publicação contínua utilizando Git, GitHub e GitHub Pages.',
+              'Documentação técnica estruturada, sanitização de dados sensíveis em ambientes públicos e curadoria editorial voltada à área de TI.'
             ]
           }
         ]
